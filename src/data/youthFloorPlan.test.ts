@@ -40,22 +40,37 @@ test("S-shaped flow starts at bottom and ends at top", () => {
   const flow = youthFloorPlan.marketplaceFlow;
   assert.ok(flow.start.y > flow.end.y);
   assert.ok(flow.path.startsWith(`M ${flow.start.x} ${flow.start.y}`));
-  assert.ok(flow.path.endsWith(`720 ${flow.end.y} H ${flow.end.x}`));
+  assert.ok(flow.path.endsWith(`985 675 V ${flow.end.y}`));
 });
 test("perimeter has six top tables and seven on each side", () => {
   assert.deepEqual(["top", "left", "right"].map(zone => youthFloorPlan.tables.filter(table => table.zone === zone).length), [6,7,7]);
 });
-test("centre contains three blocks with four tables per row", () => {
+test("centre contains two paired columns with six rows as sketched", () => {
   assert.deepEqual([1,2,3,4,5,6].map(row => youthFloorPlan.tables.filter(table => table.zone === "centre" && table.row === row).length), [4,4,4,4,4,4]);
 });
-test("each central block has touching back-to-back rows", () => {
-  [1,3,5].forEach(row => {
-    const upper = youthFloorPlan.tables.filter(table => table.zone === "centre" && table.row === row);
-    const lower = youthFloorPlan.tables.filter(table => table.zone === "centre" && table.row === row + 1);
-    upper.forEach((table, index) => {
-      assert.equal(table.y + table.height, lower[index]?.y);
-      assert.equal(table.x, lower[index]?.x);
+test("each central pair touches side-to-side with gaps between rows", () => {
+  [1,2,3,4,5,6].forEach(row => {
+    const tables = youthFloorPlan.tables.filter(table => table.zone === "centre" && table.row === row);
+    [0,2].forEach(index => {
+      const table = tables[index];
+      assert.ok(table);
+      if (!table) return;
+      assert.equal(table.x + table.width, tables[index + 1]?.x);
+      assert.equal(table.y, tables[index + 1]?.y);
+      const nextRow = youthFloorPlan.tables.find(next => next.zone === "centre" && next.row === row + 1 && next.x === table.x);
+      if (nextRow) assert.ok(table.y + table.height < nextRow.y);
     });
+  });
+});
+test("central tables run parallel to tables 7 through 13", () => {
+  const side = youthFloorPlan.tables.find(table => table.id === 7);
+  assert.ok(side);
+  if (!side) return;
+  youthFloorPlan.tables.filter(table => table.zone === "centre").forEach(table => {
+    assert.equal(table.rotated, true);
+    assert.equal(table.width, side.width);
+    assert.equal(table.height, side.height);
+    assert.ok(table.height > table.width);
   });
 });
 test("side tables rotate the same 4 by 6 foot footprint", () => {

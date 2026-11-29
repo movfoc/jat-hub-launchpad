@@ -1,11 +1,11 @@
 const unitsPerMetre = 390 / 13.4;
 const tableHeight = 4 * 0.3048 * unitsPerMetre;
 const tableWidth = 6 * 0.3048 * unitsPerMetre;
-const centralRowPositions = [310, 310 + tableHeight, 475, 475 + tableHeight, 640, 640 + tableHeight];
+const centralColumnPositions = [707, 707 + tableHeight, 865, 865 + tableHeight];
 const tablePositions = [
   ...Array.from({ length: 6 }, (_, column) => ({ zone: "top", row: 0, x: 630 + column * 64, y: 198, rotated: false })),
   ...Array.from({ length: 7 }, (_, row) => ({ zone: "left", row: row + 1, x: 610, y: 270 + row * 64, rotated: true })),
-  ...Array.from({ length: 24 }, (_, index) => ({ zone: "centre", row: Math.floor(index / 4) + 1, x: 707 + (index % 4) * 64, y: centralRowPositions[Math.floor(index / 4)] ?? 640, rotated: false })),
+  ...Array.from({ length: 24 }, (_, index) => ({ zone: "centre", row: Math.floor(index / 4) + 1, x: centralColumnPositions[index % 4] ?? 707, y: 285 + Math.floor(index / 4) * 70, rotated: true })),
   ...Array.from({ length: 7 }, (_, row) => ({ zone: "right", row: row + 1, x: 1017, y: 270 + row * 64, rotated: true })),
 ];
 
@@ -29,7 +29,7 @@ export const youthFloorPlan = {
   ],
   marketplaceFlow: {
     start: { x: 985, y: 715 }, end: { x: 985, y: 260 },
-    path: "M 985 715 H 720 Q 680 715 680 655 Q 680 595 720 595 H 945 Q 985 595 985 512.5 Q 985 430 945 430 H 720 Q 680 430 680 345 Q 680 260 720 260 H 985",
+    path: "M 985 715 H 700 Q 680 715 680 695 V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 675 Q 820 700 845 700 H 960 Q 985 700 985 675 V 260",
   },
   courts: [
     { id: "badminton", name: "Badminton", y: 152, detail: "Court 4 · Active badminton court." },
