@@ -17,14 +17,14 @@ export const youthFloorPlan = {
   screen: { x: 440, y: 39, width: 260, height: 10 },
   presentationTables: [{ x: 490, y: 76 }, { x: 605, y: 76 }],
   marketplace: { x: 595, y: 152, width: 472, height: 388 + 6.1 * unitsPerMetre },
-  basketball: { x: 595, y: 734, width: 472, height: 6.1 * unitsPerMetre },
+  singingDancing: { x: 595, y: 734, width: 472, height: 6.1 * unitsPerMetre },
   entrance: { x: 974, y: 944, width: 100 },
   photoBooth: { x: 492, y: 806, width: 85, height: 90 },
   registration: { x: 905, y: 954 - tableHeight, width: tableWidth, height: tableHeight },
   yogaMats: Array.from({ length: 15 }, (_, index) => ({ x: 155 + (index % 5) * 51, y: 620 + Math.floor(index / 5) * 27, width: 34, height: 20 })),
   waitingPoints: [
-    { courtId: "badminton", courtNumber: "04", x: 488, y: 274, width: 90, height: 50 },
-    { courtId: "pickleball", courtNumber: "03", x: 488, y: 468, width: 90, height: 50 },
+    { courtId: "pickleball-basketball", courtNumber: "04", x: 488, y: 274, width: 90, height: 50 },
+    { courtId: "badminton", courtNumber: "03", x: 488, y: 468, width: 90, height: 50 },
     { courtId: "yoga", courtNumber: "02", x: 488, y: 662, width: 90, height: 50 },
   ],
   marketplaceFlow: {
@@ -32,8 +32,8 @@ export const youthFloorPlan = {
     path: "M 985 715 H 700 Q 680 715 680 695 V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 675 Q 820 700 845 700 H 960 Q 985 700 985 675 V 260",
   },
   courts: [
-    { id: "badminton", name: "Badminton", y: 152, detail: "Court 4 · Active badminton court." },
-    { id: "pickleball", name: "Pickleball", y: 346, detail: "Court 3 · Pickleball activities." },
+    { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, detail: "Court 4 · Pickleball and basketball shooting activities." },
+    { id: "badminton", name: "Badminton", y: 346, detail: "Court 3 · Active badminton court." },
     { id: "yoga", name: "Yoga & interactive games", y: 540, detail: "Court 2 · Yoga and interactive games with 15 mats." },
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · 150 audience chairs facing the top-centre wall-mounted screen." },
   ],

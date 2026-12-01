@@ -7,7 +7,7 @@ test("marketplace contains 44 tables as confirmed", () => assert.equal(youthFloo
 test("photo booth sits bottom-centre beside left audience seating", () => {
   const booth = youthFloorPlan.photoBooth;
   assert.ok(booth.x > 85 + youthFloorPlan.courtDimensions.width);
-  assert.ok(booth.x + booth.width < youthFloorPlan.basketball.x);
+  assert.ok(booth.x + booth.width < youthFloorPlan.singingDancing.x);
   assert.ok(booth.y >= 734 && booth.y + booth.height <= 734 + youthFloorPlan.courtDimensions.height);
 });
 test("registration table is near the bottom-right entrance without blocking it", () => {
@@ -100,7 +100,15 @@ test("courts and tables use the same physical scale", () => {
 test("marketplace tables remain unassigned", () => assert.ok(youthFloorPlan.tables.every(table => table.assignedTo === null)));
 test("audience has 150 chairs", () => assert.equal(youthFloorPlan.chairCount, 150));
 test("four courts follow the requested bottom-to-top activities", () => {
-  assert.deepEqual([...youthFloorPlan.courts].reverse().map(court => court.id), ["audience", "yoga", "pickleball", "badminton"]);
+  assert.deepEqual([...youthFloorPlan.courts].reverse().map(court => court.id), ["audience", "yoga", "badminton", "pickleball-basketball"]);
+});
+test("court 04 is pickleball and basketball shooting while court 03 is badminton", () => {
+  const court04 = youthFloorPlan.courts.find(court => court.y === 152);
+  const court03 = youthFloorPlan.courts.find(court => court.y === 346);
+  assert.equal(court04?.id, "pickleball-basketball");
+  assert.equal(court04?.name, "Pickleball & basketball shooting");
+  assert.equal(court03?.id, "badminton");
+  assert.equal(court03?.name, "Badminton");
 });
 test("screen is mounted at the top centre of the hall", () => {
   assert.equal(youthFloorPlan.screen.x + youthFloorPlan.screen.width / 2, 570);
@@ -119,11 +127,11 @@ test("audience seating is court 01 on the left", () => {
   const audience = youthFloorPlan.courts.find(court => court.id === "audience");
   assert.equal(audience?.y, 734);
 });
-test("basketball shooting is on the right aligned with court 01", () => {
-  assert.equal(youthFloorPlan.basketball.y, 734);
-  assert.equal(youthFloorPlan.basketball.x, 595);
+test("singing and dancing area is on the right aligned with court 01", () => {
+  assert.equal(youthFloorPlan.singingDancing.y, 734);
+  assert.equal(youthFloorPlan.singingDancing.x, 595);
 });
-test("main entrance is at the bottom-right beside basketball shooting", () => {
+test("main entrance is at the bottom-right beside the singing and dancing area", () => {
   assert.equal(youthFloorPlan.entrance.x, 974);
   assert.equal(youthFloorPlan.entrance.y, 944);
 });

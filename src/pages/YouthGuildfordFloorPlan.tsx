@@ -11,8 +11,8 @@ export default function YouthGuildfordFloorPlan() {
   const selectedTable = selected.startsWith("table-") ? Number(selected.slice(6)) : undefined;
   const court = plan.courts.find(item => item.id === selected);
   const facility = selected === "photo-booth" ? { name: "Photo booth", detail: "Bottom-centre photo booth beside the audience seating." } : selected === "registration" ? { name: "Registration table", detail: "Registration against the bottom wall, to the left of the main entrance. Separate from the 44 marketplace tables." } : selected === "waiting-points" ? { name: "Player waiting points", detail: "Waiting points outside the bottom-right of courts 02, 03 and 04. Volunteers help players register here." } : undefined;
-  const title = selectedTable ? `Marketplace · Table ${String(selectedTable).padStart(2, "0")}` : facility?.name ?? court?.name ?? (selected === "marketplace" ? "Marketplace" : selected === "basketball" ? "Basketball shooting" : "Guildford station floor plan");
-  const detail = selectedTable ? "4 × 6 ft table · Unassigned. Exhibitor allocations will be added later." : facility?.detail ?? court?.detail ?? (selected === "marketplace" ? "44 tables, each 4 × 6 ft: six across the top, seven along each side, and two central pairs of columns with six rows each, parallel to tables 7–13. The S-shaped aisle flows from bottom to top around the central columns. Exhibitor allocations remain unassigned." : selected === "basketball" ? "Basketball shooting activities on the bottom-right, next to the main entrance." : "Courts on the left from top to bottom: badminton, pickleball, yoga & interactive games, and 150-chair audience seating. 44 marketplace tables on the upper right; basketball shooting on the bottom-right. Photo booth: bottom centre beside audience seating. Registration table: near the bottom-right entrance. Marketplace flow: bottom to top. The screen is mounted on the top-centre wall, with two presentation tables in front.");
+  const title = selectedTable ? `Marketplace · Table ${String(selectedTable).padStart(2, "0")}` : facility?.name ?? court?.name ?? (selected === "marketplace" ? "Marketplace" : selected === "singing-dancing" ? "Singing & dancing area" : "Guildford station floor plan");
+  const detail = selectedTable ? "4 × 6 ft table · Unassigned. Exhibitor allocations will be added later." : facility?.detail ?? court?.detail ?? (selected === "marketplace" ? "44 tables, each 4 × 6 ft: six across the top, seven along each side, and two central pairs of columns with six rows each, parallel to tables 7–13. The S-shaped aisle flows from bottom to top around the central columns. Exhibitor allocations remain unassigned." : selected === "singing-dancing" ? "Singing and dancing activities on the bottom-right, next to the main entrance." : "Courts on the left from top to bottom: pickleball & basketball shooting, badminton, yoga & interactive games, and 150-chair audience seating. 44 marketplace tables on the upper right; singing & dancing area on the bottom-right. Photo booth: bottom centre beside audience seating. Registration table: near the bottom-right entrance. Marketplace flow: bottom to top. The screen is mounted on the top-centre wall, with two presentation tables in front.");
 
   useEffect(() => {
     const previous = document.title;
@@ -50,11 +50,11 @@ export default function YouthGuildfordFloorPlan() {
         <span className="text-muted-foreground">Draft · Courts and tables proportionally scaled</span>
       </div>
       <div className="mt-5 flex flex-wrap gap-2" aria-label="Floor plan areas">
-        {[{id:"overview", name:"All areas"}, ...plan.courts, {id:"marketplace",name:"Marketplace"}, {id:"basketball",name:"Basketball shooting"}, {id:"photo-booth",name:"Photo booth"}, {id:"registration",name:"Registration table"}, {id:"waiting-points",name:"Player waiting points"}].map(area =>
+        {[{id:"overview", name:"All areas"}, ...plan.courts, {id:"marketplace",name:"Marketplace"}, {id:"singing-dancing",name:"Singing & dancing area"}, {id:"photo-booth",name:"Photo booth"}, {id:"registration",name:"Registration table"}, {id:"waiting-points",name:"Player waiting points"}].map(area =>
           <Button key={area.id} size="sm" variant={selected === area.id ? "default" : "outline"} aria-pressed={selected === area.id} onClick={() => setSelected(area.id)}>{area.name}</Button>)}
       </div>
       <div className="mt-5 overflow-x-auto rounded-lg border border-border bg-muted/30">
-        <svg viewBox="0 0 1140 1015" className="floor-drawing block w-full min-w-[720px]" role="img" aria-label="Draft hall floor plan: left-hand courts with badminton, pickleball, yoga and 150-chair audience seating from top to bottom, 44 unassigned marketplace tables with two central paired columns parallel to the side tables and an S-shaped aisle, basketball shooting on the bottom-right near the entrance, top-centre wall-mounted screen with two presentation tables">
+        <svg viewBox="0 0 1140 1015" className="floor-drawing block w-full min-w-[720px]" role="img" aria-label="Draft hall floor plan: left-hand courts with pickleball and basketball shooting, badminton, yoga and 150-chair audience seating from top to bottom, 44 unassigned marketplace tables with two central paired columns parallel to the side tables and an S-shaped aisle, singing and dancing area on the bottom-right near the entrance, top-centre wall-mounted screen with two presentation tables">
           <defs><marker id="floor-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="floor-arrow" /></marker></defs>
           <rect x="40" y="38" width="1060" height="916" rx="3" className="floor-hall" />
           <text x="85" y="132" className="floor-section-label">ACTIVITY COURTS</text>
@@ -70,10 +70,10 @@ export default function YouthGuildfordFloorPlan() {
             <rect x="85" y={area.y} data-court="true" width={plan.courtDimensions.width} height={plan.courtDimensions.height} rx="5" className={`floor-court ${selected === area.id ? "floor-selected" : ""}`} />
             <rect x="85" y={area.y} width={plan.courtDimensions.width} height={plan.courtDimensions.height} className="floor-court-lines" />
             <path d={`M 224.75 ${area.y} V ${area.y+plan.courtDimensions.height} M 335.25 ${area.y} V ${area.y+plan.courtDimensions.height} M 85 ${area.y+plan.courtDimensions.height/2} H 475`} className="floor-court-lines" />
-            <rect x="130" y={area.y+18} width="300" height="52" rx="4" className="floor-label-back" />
+            <rect x={280 - (area.id === "pickleball-basketball" ? 350 : 300) / 2} y={area.y+18} width={area.id === "pickleball-basketball" ? 350 : 300} height="52" rx="4" className="floor-label-back" />
             <text x="280" y={area.y+38} textAnchor="middle" className="floor-title">{area.id === "audience" ? "01 · AUDIENCE SEATING · 150 CHAIRS" : `0${4-index} · ${area.name.toUpperCase()}`}</text>
             <text x="280" y={area.y+58} textAnchor="middle" className="floor-small">{area.id === "audience" ? "Facing the top-centre wall-mounted screen" : "13.4 m × 6.1 m court"}</text>
-            {(area.id === "pickleball" || area.id === "badminton") && <path d={`M 108 ${area.y+plan.courtDimensions.height/2} H 452`} className="floor-net" />}
+            {(area.id === "pickleball-basketball" || area.id === "badminton") && <path d={`M 108 ${area.y+plan.courtDimensions.height/2} H 452`} className="floor-net" />}
             {area.id === "yoga" && plan.yogaMats.map((mat, index) => <rect key={index} data-yoga-mat="true" {...mat} rx="3" className="floor-mat" />)}
             {area.id === "audience" && Array.from({length:plan.chairCount}, (_,i) => <rect key={i} data-chair="true" x={100+(i%15)*24} y={area.y+72+Math.floor(i/15)*9} width="11" height="5" rx="1" className="floor-chair" />)}
           </g>)}
@@ -83,11 +83,11 @@ export default function YouthGuildfordFloorPlan() {
             <text x={point.x + point.width / 2} y={point.y + 29} textAnchor="middle" className="floor-small">VOLUNTEER</text>
             <text x={point.x + point.width / 2} y={point.y + 44} textAnchor="middle" className="floor-small">SIGN-UP</text>
           </g>)}
-          <rect {...plan.basketball} rx="5" className={`floor-court ${selected === "basketball" ? "floor-selected" : ""}`} />
-          <rect x={plan.basketball.x} y={plan.basketball.y} width={plan.basketball.width} height={plan.basketball.height} className="floor-court-lines" />
-          <text x="831" y="772" textAnchor="middle" className="floor-title">BASKETBALL SHOOTING</text>
+          <rect {...plan.singingDancing} rx="5" className={`floor-court ${selected === "singing-dancing" ? "floor-selected" : ""}`} />
+          <rect x={plan.singingDancing.x} y={plan.singingDancing.y} width={plan.singingDancing.width} height={plan.singingDancing.height} className="floor-court-lines" />
+          <text x="831" y="772" textAnchor="middle" className="floor-title">SINGING & DANCING AREA</text>
           <text x="831" y="792" textAnchor="middle" className="floor-small">Next to the main entrance</text>
-          <g className="floor-equipment"><path d="M 796 830 H 866 M 831 830 V 852"/><ellipse cx="831" cy="854" rx="18" ry="5"/></g>
+          <g className="floor-equipment"><rect x="741" y="814" width="180" height="50" rx="4"/><path d="M 831 830 V 852 M 823 830 H 839"/><circle cx="831" cy="823" r="6"/></g>
           <path d="M 1024 928 V 762" className="floor-aisle" markerEnd="url(#floor-arrow)" />
           <rect {...plan.marketplace} rx="6" className={`floor-market ${selected === "marketplace" ? "floor-selected" : ""}`} />
           <text x="831" y="181" textAnchor="middle" className="floor-title">{plan.tables.length} TABLES · 4 × 6 ft EACH · UNASSIGNED</text>
