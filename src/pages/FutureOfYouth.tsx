@@ -182,6 +182,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "The Vine Centre", logo: vineCentre.url },
       { name: "Bee-lieve Foundation", logo: beeLievableFoundation.url, large: true, fill: true },
       { name: "East to West", logo: eastToWest.url, large: true, fill: true },
+      { name: "The Eikon Charity", logo: eikon.url, large: true, fill: true },
     ],
   },
   {
@@ -238,7 +239,6 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "HS Group Global", logo: hsLogo.url, large: true, fill: true },
       { name: "TGT Logistics", note: "同行", logo: tongXing.url, large: true, fill: true },
       { name: "BakerEgg", logo: bakerEgg.url, large: true, fill: true },
-      { name: "The Eikon Charity", logo: eikon.url, large: true, fill: true },
       { name: "Xander's Soap", logo: xandersSoap.url, large: true, fill: true },
       { name: "CottonPuff Charms", logo: cottonpuffCharms.url, large: true, fill: true },
       { name: "Our Soulful Moment", logo: ourSoulfulMoment.url, large: true, fill: true },
