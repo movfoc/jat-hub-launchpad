@@ -84,6 +84,8 @@ import robloxSociety from "@/assets/fou/roblox-society-surrey.jpg.asset.json";
 import homeStartLogo from "@/assets/fou/home-start-guildford.png.asset.json";
 import sacredSounds from "@/assets/fou/sacred-sounds.jpeg.asset.json";
 import farrBetterClothing from "@/assets/fou/farr-better-clothing.jpeg.asset.json";
+import firstLove from "@/assets/fou/first-love.png.asset.json";
+import stagTv from "@/assets/fou/stag-tv.jpeg.asset.json";
 
 const CONTACT_EMAIL = "jat@jathub.com";
 
@@ -223,6 +225,8 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "CompSoc", note: "University of Surrey", logo: compSoc.url, large: true, fill: true },
       { name: "Chess", note: "University of Surrey", logo: chessSurrey.url, large: true, fill: true },
       { name: "Roblox Society", note: "University of Surrey", logo: robloxSociety.url, large: true, fill: true },
+      { name: "First Love", logo: firstLove.url, large: true, fill: true },
+      { name: "STAG TV", logo: stagTv.url, large: true, fill: true },
     ],
   },
   {
