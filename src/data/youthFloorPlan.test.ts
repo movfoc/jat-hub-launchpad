@@ -127,11 +127,11 @@ test("audience seating is court 01 on the left", () => {
   const audience = youthFloorPlan.courts.find(court => court.id === "audience");
   assert.equal(audience?.y, 734);
 });
-test("singing and dancing area is on the right aligned with court 01", () => {
+test("singing, dancing and playing area is on the right aligned with court 01", () => {
   assert.equal(youthFloorPlan.singingDancing.y, 734);
   assert.equal(youthFloorPlan.singingDancing.x, 595);
 });
-test("main entrance is at the bottom-right beside the singing and dancing area", () => {
+test("main entrance is at the bottom-right beside the singing, dancing and playing area", () => {
   assert.equal(youthFloorPlan.entrance.x, 974);
   assert.equal(youthFloorPlan.entrance.y, 944);
 });
