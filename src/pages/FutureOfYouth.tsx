@@ -170,6 +170,16 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
     ],
   },
   {
+    id: "charity",
+    icon: HeartHandshake,
+    title: "Charity",
+    items: [
+      { name: "Oakleaf", note: "\n", logo: oakleaf.url, aid: true },
+      { name: "The Vine Centre", logo: vineCentre.url },
+      { name: "Bee-lieve Foundation", logo: beeLievableFoundation.url, large: true, fill: true },
+    ],
+  },
+  {
     id: "enterprise",
     icon: Cpu,
     title: "Ecosystem & Enterprise",
@@ -199,8 +209,6 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
     title: "Civic & Community",
     items: [
       { name: "Reading Borough Council", logo: readingCouncil.url },
-      { name: "The Vine Centre", logo: vineCentre.url },
-      { name: "Oakleaf", note: "\n", logo: oakleaf.url, aid: true },
       { name: "Healthy Surrey", note: "#HealthySurrey", logo: healthySurrey.url, aid: true, large: true },
       { name: "One You Surrey", logo: oneYouSurrey.url, aid: true, large: true, fill: true },
       { name: "Crafting Smiles", logo: craftingSmiles.url, large: true, fill: true, maximize: true, hero: true },
@@ -228,7 +236,6 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "The Eikon Charity", logo: eikon.url, large: true, fill: true },
       { name: "Xander's Soap", logo: xandersSoap.url, large: true, fill: true },
       { name: "CottonPuff Charms", logo: cottonpuffCharms.url, large: true, fill: true },
-      { name: "Bee-lieve Foundation", logo: beeLievableFoundation.url, large: true, fill: true },
     ],
   },
 ];
