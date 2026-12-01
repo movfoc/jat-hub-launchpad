@@ -183,6 +183,9 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Bee-lieve Foundation", logo: beeLievableFoundation.url, large: true, fill: true },
       { name: "East to West", logo: eastToWest.url, large: true, fill: true },
       { name: "The Eikon Charity", logo: eikon.url, large: true, fill: true },
+      { name: "One You Surrey", logo: oneYouSurrey.url, aid: true, large: true, fill: true },
+      { name: "Sport In Mind", logo: sportInMind.url, large: true, fill: true },
+      { name: "Home-Start Guildford", logo: homeStartLogo.url, large: true, fill: true },
     ],
   },
   {
@@ -207,6 +210,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "SABP", note: "Surrey and Borders Partnership NHS Foundation Trust", logo: nhsSabp.url, large: true },
       { name: "Oxford Health Charity", logo: oxfordHealthCharity.url },
       { name: "NIHR", note: "Be Part of Research", logo: nihrBpor.url },
+      { name: "Healthy Surrey", note: "#HealthySurrey", logo: healthySurrey.url, aid: true, large: true },
     ],
   },
   {
@@ -215,11 +219,8 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
     title: "Civic & Community",
     items: [
       { name: "Reading Borough Council", logo: readingCouncil.url },
-      { name: "Healthy Surrey", note: "#HealthySurrey", logo: healthySurrey.url, aid: true, large: true },
-      { name: "One You Surrey", logo: oneYouSurrey.url, aid: true, large: true, fill: true },
       { name: "Crafting Smiles", logo: craftingSmiles.url, large: true, fill: true, maximize: true, hero: true },
       { name: "Tree of Life", logo: treeOfLife.url, large: true, hero: true },
-      { name: "Sport In Mind", logo: sportInMind.url, large: true, fill: true },
       { name: "Game Design", note: "University of Surrey", logo: gamesDesign.url, large: true, fill: true },
       { name: "Surrey Angels", logo: surreyAngels.url, large: true },
       { name: "Studio Slash", logo: studioSlash.url, large: true },
@@ -227,7 +228,6 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Chess", note: "University of Surrey", logo: chessSurrey.url, large: true, fill: true },
       { name: "Terance Balloon", logo: teranceBalloon.url, large: true, fill: true },
       { name: "Roblox Society", note: "University of Surrey", logo: robloxSociety.url, large: true, fill: true },
-      { name: "Home-Start Guildford", logo: homeStartLogo.url, large: true, fill: true },
       { name: "Sacred Sounds", note: "Sound Healing", logo: sacredSounds.url, large: true, fill: true },
       { name: "Farr Better Clothing", logo: farrBetterClothing.url, large: true, fill: true },
       { name: "Chellie", logo: chellie.url, large: true, fill: true },
