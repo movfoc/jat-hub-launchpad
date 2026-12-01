@@ -51,6 +51,10 @@ import eikon from "@/assets/fou/eikon.png.asset.json";
 import xandersSoap from "@/assets/fou/xanders-soap.jpeg.asset.json";
 import cottonpuffCharms from "@/assets/fou/cottonpuff-charms.jpeg.asset.json";
 import beeLievableFoundation from "@/assets/fou/bee-lieve-foundation.jpg.asset.json";
+import eastToWest from "@/assets/fou/east-to-west.jpeg.asset.json";
+import ourSoulfulMoment from "@/assets/fou/our-soulful-moment.jpeg.asset.json";
+import justRight from "@/assets/fou/just-right.jpeg.asset.json";
+import malimaly from "@/assets/fou/malimaly.jpeg.asset.json";
 import readingCouncil from "@/assets/fou/reading-council.png.asset.json";
 import vineCentre from "@/assets/fou/vine-centre.avif.asset.json";
 import jatpointLogo from "@/assets/fou/jatpoint.png.asset.json";
@@ -177,6 +181,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Oakleaf", note: "\n", logo: oakleaf.url, aid: true },
       { name: "The Vine Centre", logo: vineCentre.url },
       { name: "Bee-lieve Foundation", logo: beeLievableFoundation.url, large: true, fill: true },
+      { name: "East to West", logo: eastToWest.url, large: true, fill: true },
     ],
   },
   {
@@ -236,6 +241,9 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "The Eikon Charity", logo: eikon.url, large: true, fill: true },
       { name: "Xander's Soap", logo: xandersSoap.url, large: true, fill: true },
       { name: "CottonPuff Charms", logo: cottonpuffCharms.url, large: true, fill: true },
+      { name: "Our Soulful Moment", logo: ourSoulfulMoment.url, large: true, fill: true },
+      { name: "Just Right", logo: justRight.url, large: true, fill: true },
+      { name: "Malimaly", logo: malimaly.url, large: true, fill: true },
     ],
   },
 ];
