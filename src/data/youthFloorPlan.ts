@@ -29,6 +29,9 @@ const registrationTables = [866, 866 + tableWidth].map((x, index) => ({
   id: tables.length + presentationTables.length + index + 1, x, y: 954 - tableHeight,
   width: tableWidth, height: tableHeight, zone: "registration", assignedTo: "JatHub CIC",
 }));
+const flowStart = { x: 866 + tableWidth * 1.5, y: 865 };
+const flowLeftAisle = { x: 680, y: 840 };
+const flowLowerTurn = { x: 845, y: 760 };
 
 export const youthFloorPlan = {
   unitsPerMetre,
@@ -43,20 +46,20 @@ export const youthFloorPlan = {
   entrance: { x: 974, y: 944, width: 100 },
   photoBooth: { x: 492 + tableWidth + tableWidth, y: 864, width: 70, height: 90 },
   registrationTables,
-  yogaMats: Array.from({ length: 15 }, (_, index) => ({ x: 155 + (index % 5) * 51, y: 620 + Math.floor(index / 5) * 27, width: 34, height: 20 })),
+  yogaMats: Array.from({ length: 10 }, (_, index) => ({ x: 155 + (index % 5) * 51, y: 620 + Math.floor(index / 5) * 27, width: 34, height: 20 })),
   waitingPoints: [
     { courtId: "pickleball-basketball", courtNumber: "04", x: 488, y: 274, width: 90, height: 50 },
     { courtId: "badminton", courtNumber: "03", x: 488, y: 468, width: 90, height: 50 },
     { courtId: "yoga", courtNumber: "02", x: 488, y: 662, width: 90, height: 50 },
   ],
   marketplaceFlow: {
-    start: { x: 985, y: 715 }, end: { x: 985, y: 260 },
-    path: "M 985 715 H 960 V 740 H 700 Q 680 740 680 715 V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 675 Q 820 685 845 685 H 960 Q 985 685 985 675 V 260",
+    start: flowStart, leftAisle: flowLeftAisle, lowerTurn: flowLowerTurn, end: { x: 985, y: 260 },
+    path: `M ${flowStart.x} ${flowStart.y} H 705 Q ${flowLeftAisle.x} ${flowStart.y} ${flowLeftAisle.x} ${flowLeftAisle.y} V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 735 Q 820 ${flowLowerTurn.y} ${flowLowerTurn.x} ${flowLowerTurn.y} H 960 Q 985 760 985 735 V 260`,
   },
   courts: [
     { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, changeover: { time: "15:15", activity: "Basketball shooting" }, detail: "Court 4 · Pickleball, changing to basketball shooting after 3:15 PM." },
     { id: "badminton", name: "Badminton", y: 346, detail: "Court 3 · Active badminton court." },
-    { id: "yoga", name: "Yoga & interactive games", y: 540, detail: "Court 2 · Yoga and interactive games with 15 mats." },
+    { id: "yoga", name: "Yoga & interactive games", y: 540, detail: "Court 2 · Yoga and interactive games with 10 mats." },
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · Audience seating facing the top-centre wall-mounted screen. Seating positions are indicative; capacity is not specified." },
   ],
   tables,

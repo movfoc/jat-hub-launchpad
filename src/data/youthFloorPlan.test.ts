@@ -59,8 +59,8 @@ test("every table including presentation and registration has a unique consecuti
   assert.deepEqual(youthFloorPlan.presentationTables.map(table => table.id), [51, 52]);
   assert.deepEqual(youthFloorPlan.registrationTables.map(table => table.id), [53, 54]);
 });
-test("yoga court 02 contains exactly 15 mats within its footprint", () => {
-  assert.equal(youthFloorPlan.yogaMats.length, 15);
+test("yoga court 02 contains exactly 10 mats within its footprint", () => {
+  assert.equal(youthFloorPlan.yogaMats.length, 10);
   youthFloorPlan.yogaMats.forEach(mat => {
     assert.ok(mat.x >= 85 && mat.x + mat.width <= 475);
     assert.ok(mat.y >= 540 && mat.y + mat.height <= 540 + youthFloorPlan.courtDimensions.height);
@@ -81,7 +81,34 @@ test("S-shaped flow starts at bottom and ends at top", () => {
   const flow = youthFloorPlan.marketplaceFlow;
   assert.ok(flow.start.y > flow.end.y);
   assert.ok(flow.path.startsWith(`M ${flow.start.x} ${flow.start.y}`));
-  assert.ok(flow.path.endsWith(`985 675 V ${flow.end.y}`));
+  assert.ok(flow.path.endsWith(`985 735 V ${flow.end.y}`));
+});
+test("S-shaped flow starts directly above registration table 54", () => {
+  const table54 = youthFloorPlan.allTables.find(table => table.id === 54);
+  assert.ok(table54);
+  if (!table54) return;
+  assert.equal(youthFloorPlan.marketplaceFlow.start.x, table54.x + table54.width / 2);
+  assert.ok(youthFloorPlan.marketplaceFlow.start.y < table54.y);
+});
+test("S-shaped flow passes between tables 13 and 34", () => {
+  const table13 = youthFloorPlan.allTables.find(table => table.id === 13);
+  const table34 = youthFloorPlan.allTables.find(table => table.id === 34);
+  assert.ok(table13 && table34);
+  if (!table13 || !table34) return;
+  const aisle = youthFloorPlan.marketplaceFlow.leftAisle;
+  assert.ok(aisle.x > table13.x + table13.width);
+  assert.ok(aisle.x < table34.x);
+  assert.ok(aisle.y > table13.y + table13.height);
+  assert.ok(youthFloorPlan.marketplaceFlow.path.includes(` ${aisle.x} ${aisle.y} V 270`));
+});
+test("S-shaped lower U-turn passes below table 46", () => {
+  const table46 = youthFloorPlan.allTables.find(table => table.id === 46);
+  assert.ok(table46);
+  if (!table46) return;
+  const turn = youthFloorPlan.marketplaceFlow.lowerTurn;
+  assert.ok(turn.y > table46.y + table46.height);
+  assert.ok(turn.x < table46.x);
+  assert.ok(youthFloorPlan.marketplaceFlow.path.includes(` ${turn.x} ${turn.y} H 960`));
 });
 test("perimeter has six top tables and seven on each side", () => {
   assert.deepEqual(["top", "left", "right"].map(zone => youthFloorPlan.tables.filter(table => table.zone === zone).length), [6,7,7]);

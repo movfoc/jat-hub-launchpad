@@ -10,3 +10,4 @@
 - Replace the assistant's server-side event-knowledge.json with organiser-supplied facts when available; an empty facts array must return the explicit unavailable-information response without calling AI.
 - Keep the draft Guildford floor plan in a dedicated festival subpage with an SVG drawing driven by client data; use one shared units-per-metre scale for courts and tables so physical proportions remain consistent while preserving exact counts and later exhibitor allocations.
 - Give every floor-plan table a unique number in one shared table collection, preserving existing numbers unless explicitly renumbered; this keeps marketplace, presentation and registration selection consistent.
+- Define floor-plan aisle waypoints in client data and generate the SVG path from them so routing can be checked against table footprints.

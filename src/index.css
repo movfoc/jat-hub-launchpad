@@ -40,6 +40,8 @@ All colors MUST be HSL.
     --floor-court: 160 40% 94%;
     --floor-lines: 160 25% 58%;
     --floor-market: 42 85% 96%;
+    --floor-wait-04: 0 80% 92%;
+    --floor-wait-03: 205 80% 92%;
   }
   .floor-drawing { font-family: inherit; }
   .floor-hall { fill: hsl(var(--card)); stroke: hsl(var(--foreground)); stroke-width: 5; }
@@ -51,6 +53,8 @@ All colors MUST be HSL.
   .floor-label-back { fill: hsl(var(--floor-court)); }
   .floor-divider { stroke: hsl(var(--border)); stroke-dasharray: 8 8; }
   .floor-market { fill: hsl(var(--floor-market)); stroke: hsl(var(--border)); }
+  .floor-wait-04 { fill: hsl(var(--floor-wait-04)); }
+  .floor-wait-03 { fill: hsl(var(--floor-wait-03)); }
   .floor-table { fill: hsl(var(--primary) / .45); stroke: hsl(var(--primary)); stroke-width: 1.5; }
   .floor-table-number { fill: hsl(var(--foreground)); font-size: 14px; font-weight: 700; pointer-events: none; }
   .floor-table-control { cursor: pointer; outline: none; }

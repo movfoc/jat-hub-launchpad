@@ -77,15 +77,15 @@ export default function YouthGuildfordFloorPlan() {
             {area.id === "audience" && Array.from({length:plan.illustrativeSeating.rows * plan.illustrativeSeating.columns}, (_,i) => <rect key={i} data-chair="true" x={100+(i%plan.illustrativeSeating.columns)*24} y={area.y+72+Math.floor(i/plan.illustrativeSeating.columns)*9} width="11" height="5" rx="1" className="floor-chair" />)}
           </g>)}
           {plan.waitingPoints.map(point => <g key={point.courtId}>
-            <rect data-waiting-point={point.courtId} x={point.x} y={point.y} width={point.width} height={point.height} rx="4" className={`floor-market ${selected === "waiting-points" ? "floor-selected" : ""}`} />
+            <rect data-waiting-point={point.courtId} x={point.x} y={point.y} width={point.width} height={point.height} rx="4" className={`floor-market ${point.courtNumber === "04" ? "floor-wait-04" : point.courtNumber === "03" ? "floor-wait-03" : ""} ${selected === "waiting-points" ? "floor-selected" : ""}`} />
             <text x={point.x + point.width / 2} y={point.y + 14} textAnchor="middle" className="floor-small">WAIT · {point.courtNumber}</text>
             <text x={point.x + point.width / 2} y={point.y + 29} textAnchor="middle" className="floor-small">VOLUNTEER</text>
             <text x={point.x + point.width / 2} y={point.y + 44} textAnchor="middle" className="floor-small">SIGN-UP</text>
           </g>)}
           <rect {...plan.singingDancing} rx="5" className={`floor-court ${selected === "singing-dancing" ? "floor-selected" : ""}`} />
           <rect x={plan.singingDancing.x} y={plan.singingDancing.y} width={plan.singingDancing.width} height={plan.singingDancing.height} className="floor-court-lines" />
-          <text x="831" y="772" textAnchor="middle" className="floor-title">SINGING, DANCING & PLAYING AREA</text>
-          <text x="831" y="792" textAnchor="middle" className="floor-small">Next to the main entrance</text>
+          <text x={plan.singingDancing.x + plan.singingDancing.width / 2} y={plan.singingDancing.y + plan.singingDancing.height / 2} textAnchor="middle" dominantBaseline="middle" className="floor-title">SINGING, DANCING & PLAYING AREA</text>
+          <text x={plan.singingDancing.x + plan.singingDancing.width / 2} y={plan.singingDancing.y + plan.singingDancing.height / 2 + 22} textAnchor="middle" className="floor-small">Next to the main entrance</text>
           <path d="M 1024 928 V 762" className="floor-aisle" markerEnd="url(#floor-arrow)" />
           <rect {...plan.marketplace} rx="6" className={`floor-market ${selected === "marketplace" ? "floor-selected" : ""}`} />
           <text x="831" y="181" textAnchor="middle" className="floor-title">MARKETPLACE · 4 × 6 ft EACH · UNASSIGNED</text>
