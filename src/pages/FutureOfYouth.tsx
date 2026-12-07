@@ -56,6 +56,7 @@ import ourSoulfulMoment from "@/assets/fou/our-soulful-moment.jpeg.asset.json";
 import justRight from "@/assets/fou/just-right.jpeg.asset.json";
 import malimaly from "@/assets/fou/malimaly.jpeg.asset.json";
 import imanCrafted from "@/assets/fou/iman-crafted.jpeg.asset.json";
+import merrySparkleJewelry from "@/assets/fou/merry-sparkle-jewelry.jpeg.asset.json";
 import readingCouncil from "@/assets/fou/reading-council.png.asset.json";
 import vineCentre from "@/assets/fou/vine-centre.avif.asset.json";
 import jatpointLogo from "@/assets/fou/jatpoint.png.asset.json";
@@ -257,6 +258,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Just Right", logo: justRight.url, large: true, fill: true },
       { name: "Malimaly", logo: malimaly.url, large: true, fill: true },
       { name: "Iman Crafted", note: "Handmade Crochet Creations", logo: imanCrafted.url, large: true, fill: true },
+      { name: "Merry Sparkle Jewelry", logo: merrySparkleJewelry.url, large: true, fill: true },
     ],
   },
 ];
