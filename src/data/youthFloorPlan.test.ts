@@ -3,20 +3,55 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { youthFloorPlan } from "./youthFloorPlan";
 
-test("marketplace contains 44 tables as confirmed", () => assert.equal(youthFloorPlan.tables.length, 44));
-test("photo booth sits bottom-centre beside left audience seating", () => {
+test("marketplace contains original 44 plus four replacement and two singing-facing tables", () => assert.equal(youthFloorPlan.tables.length, 50));
+test("photo booth is centred on the singing area and attached to the bottom wall", () => {
   const booth = youthFloorPlan.photoBooth;
-  assert.ok(booth.x > 85 + youthFloorPlan.courtDimensions.width);
-  assert.ok(booth.x + booth.width < youthFloorPlan.singingDancing.x);
-  assert.ok(booth.y >= 734 && booth.y + booth.height <= 734 + youthFloorPlan.courtDimensions.height);
+  assert.equal(booth.x + booth.width / 2, youthFloorPlan.singingDancing.x + youthFloorPlan.singingDancing.width / 2);
+  assert.equal(booth.y + booth.height, 954);
+  assert.ok(booth.y >= youthFloorPlan.singingDancing.y);
 });
-test("registration table is near the bottom-right entrance without blocking it", () => {
-  const table = youthFloorPlan.registration;
-  assert.ok(table.x >= 900 && table.y >= 800);
-  assert.ok(table.x + table.width < youthFloorPlan.entrance.x);
-  assert.equal(table.y + table.height, 954);
-  assert.equal(table.width, youthFloorPlan.tableDimensions.width);
-  assert.equal(table.height, youthFloorPlan.tableDimensions.height);
+test("registration has two JatHub CIC tables against the wall without blocking the entrance", () => {
+  assert.equal(youthFloorPlan.registrationTables.length, 2);
+  youthFloorPlan.registrationTables.forEach(table => {
+    assert.equal(table.assignedTo, "JatHub CIC");
+    assert.ok(table.x >= youthFloorPlan.photoBooth.x + youthFloorPlan.photoBooth.width);
+    assert.ok(table.x + table.width < youthFloorPlan.entrance.x);
+    assert.equal(table.y + table.height, 954);
+    assert.equal(table.width, youthFloorPlan.tableDimensions.width);
+    assert.equal(table.height, youthFloorPlan.tableDimensions.height);
+  });
+});
+test("four tables replace the previous booth footprint in an L shape", () => {
+  const tables = youthFloorPlan.tables.filter(table => table.zone === "booth-replacement");
+  assert.equal(tables.length, 4);
+  assert.deepEqual(tables.map(table => table.id), [45, 46, 47, 48]);
+  assert.equal(tables[0]?.x, tables[1]?.x);
+  assert.equal(tables[1]?.x, tables[2]?.x);
+  assert.equal(tables[2]?.y, tables[3]?.y);
+  assert.equal((tables[2]?.x ?? 0) + (tables[2]?.width ?? 0), tables[3]?.x);
+  assert.ok((tables[0]?.y ?? 0) < (tables[1]?.y ?? 0));
+  assert.ok((tables[1]?.y ?? 0) < (tables[2]?.y ?? 0));
+});
+test("two additional tables sit below 34–35 and 36–37 facing singing", () => {
+  const additions = youthFloorPlan.tables.filter(table => table.zone === "singing-facing");
+  assert.equal(additions.length, 2);
+  [[34, 35], [36, 37]].forEach((ids, index) => {
+    const pair = youthFloorPlan.tables.filter(table => ids.includes(table.id));
+    const extra = additions[index];
+    assert.ok(extra);
+    if (!extra) return;
+    assert.equal(pair.length, 2);
+    assert.equal(extra.x + extra.width / 2, ((pair[0]?.x ?? 0) + (pair[1]?.x ?? 0) + (pair[1]?.width ?? 0)) / 2);
+    assert.ok(pair.every(table => table.y + table.height < extra.y));
+    assert.equal(extra.rotated, false);
+    assert.ok(extra.y + extra.height <= youthFloorPlan.singingDancing.y);
+  });
+});
+test("every table including presentation and registration has a unique consecutive number", () => {
+  assert.equal(youthFloorPlan.allTables.length, 54);
+  assert.deepEqual(youthFloorPlan.allTables.map(table => table.id), Array.from({length: 54}, (_, index) => index + 1));
+  assert.deepEqual(youthFloorPlan.presentationTables.map(table => table.id), [51, 52]);
+  assert.deepEqual(youthFloorPlan.registrationTables.map(table => table.id), [53, 54]);
 });
 test("yoga court 02 contains exactly 15 mats within its footprint", () => {
   assert.equal(youthFloorPlan.yogaMats.length, 15);
@@ -80,7 +115,7 @@ test("side tables rotate the same 4 by 6 foot footprint", () => {
   });
 });
 test("table footprints do not overlap", () => {
-  youthFloorPlan.tables.forEach((a, index) => youthFloorPlan.tables.slice(index + 1).forEach(b => {
+  youthFloorPlan.allTables.forEach((a, index) => youthFloorPlan.allTables.slice(index + 1).forEach(b => {
     assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, `Tables ${a.id} and ${b.id} overlap`);
   }));
 });
@@ -98,7 +133,7 @@ test("courts and tables use the same physical scale", () => {
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.height / youthFloorPlan.courtDimensions.height - (4 * 0.3048) / 6.1) < 0.000001);
 });
 test("marketplace tables remain unassigned", () => assert.ok(youthFloorPlan.tables.every(table => table.assignedTo === null)));
-test("audience has 150 chairs", () => assert.equal(youthFloorPlan.chairCount, 150));
+test("audience seating has no specified capacity", () => assert.equal(youthFloorPlan.audienceCapacity, null));
 test("four courts follow the requested bottom-to-top activities", () => {
   assert.deepEqual([...youthFloorPlan.courts].reverse().map(court => court.id), ["audience", "yoga", "badminton", "pickleball-basketball"]);
 });
@@ -118,10 +153,10 @@ test("two presentation tables sit in front of the screen", () => {
   assert.equal(youthFloorPlan.presentationTables.length, 2);
   assert.ok(youthFloorPlan.presentationTables.every(table => table.y > youthFloorPlan.screen.y + youthFloorPlan.screen.height));
 });
-test("marketplace spans only the upper three court footprints", () => {
+test("upper marketplace ends before singing and contains all original and singing-facing tables", () => {
   assert.equal(youthFloorPlan.marketplace.y, 152);
-  assert.equal(youthFloorPlan.marketplace.y + youthFloorPlan.marketplace.height, (540 + youthFloorPlan.courtDimensions.height));
-  assert.ok(youthFloorPlan.tables.every(table => table.y >= 152 && table.y + table.height <= (540 + youthFloorPlan.courtDimensions.height)));
+  assert.equal(youthFloorPlan.marketplace.y + youthFloorPlan.marketplace.height, youthFloorPlan.singingDancing.y);
+  assert.ok(youthFloorPlan.tables.filter(table => table.zone !== "booth-replacement").every(table => table.y >= 152 && table.y + table.height <= youthFloorPlan.singingDancing.y));
 });
 test("audience seating is court 01 on the left", () => {
   const audience = youthFloorPlan.courts.find(court => court.id === "audience");
