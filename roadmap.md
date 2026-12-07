@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add and verify Court 04’s 3:15 PM changeover, renumber the six added tables and move the booth beside the L-shaped tables.
 - [x] Update and verify the seven requested Guildford seating, booth, registration and numbered-table changes against the supplied sketch.
 - [x] Move registration against the bottom wall, add 15 yoga mats and verify volunteer waiting points outside courts 02–04.
 - [x] Add and verify photo booth beside audience seating, registration near entrance, and bottom-to-top marketplace flow.

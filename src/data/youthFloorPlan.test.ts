@@ -4,9 +4,14 @@ import assert from "node:assert/strict";
 import { youthFloorPlan } from "./youthFloorPlan";
 
 test("marketplace contains original 44 plus four replacement and two singing-facing tables", () => assert.equal(youthFloorPlan.tables.length, 50));
-test("photo booth is centred on the singing area and attached to the bottom wall", () => {
+test("photo booth is beside the L-shaped tables at the bottom-left of the singing area", () => {
   const booth = youthFloorPlan.photoBooth;
-  assert.equal(booth.x + booth.width / 2, youthFloorPlan.singingDancing.x + youthFloorPlan.singingDancing.width / 2);
+  const endTable = youthFloorPlan.tables.find(table => table.id === 50);
+  assert.ok(endTable);
+  if (!endTable) return;
+  assert.equal(booth.x, endTable.x + endTable.width);
+  assert.ok(booth.x >= youthFloorPlan.singingDancing.x);
+  assert.ok(booth.x + booth.width < youthFloorPlan.singingDancing.x + youthFloorPlan.singingDancing.width / 2);
   assert.equal(booth.y + booth.height, 954);
   assert.ok(booth.y >= youthFloorPlan.singingDancing.y);
 });
@@ -24,7 +29,7 @@ test("registration has two JatHub CIC tables against the wall without blocking t
 test("four tables replace the previous booth footprint in an L shape", () => {
   const tables = youthFloorPlan.tables.filter(table => table.zone === "booth-replacement");
   assert.equal(tables.length, 4);
-  assert.deepEqual(tables.map(table => table.id), [45, 46, 47, 48]);
+  assert.deepEqual(tables.map(table => table.id), [47, 48, 49, 50]);
   assert.equal(tables[0]?.x, tables[1]?.x);
   assert.equal(tables[1]?.x, tables[2]?.x);
   assert.equal(tables[2]?.y, tables[3]?.y);
@@ -35,6 +40,7 @@ test("four tables replace the previous booth footprint in an L shape", () => {
 test("two additional tables sit below 34–35 and 36–37 facing singing", () => {
   const additions = youthFloorPlan.tables.filter(table => table.zone === "singing-facing");
   assert.equal(additions.length, 2);
+  assert.deepEqual(additions.map(table => table.id), [45, 46]);
   [[34, 35], [36, 37]].forEach((ids, index) => {
     const pair = youthFloorPlan.tables.filter(table => ids.includes(table.id));
     const extra = additions[index];
@@ -144,6 +150,9 @@ test("court 04 is pickleball and basketball shooting while court 03 is badminton
   assert.equal(court04?.name, "Pickleball & basketball shooting");
   assert.equal(court03?.id, "badminton");
   assert.equal(court03?.name, "Badminton");
+});
+test("court 04 changes to basketball shooting after 3:15 PM", () => {
+  assert.deepEqual(youthFloorPlan.courts.find(court => court.id === "pickleball-basketball")?.changeover, {time: "15:15", activity: "Basketball shooting"});
 });
 test("screen is mounted at the top centre of the hall", () => {
   assert.equal(youthFloorPlan.screen.x + youthFloorPlan.screen.width / 2, 570);

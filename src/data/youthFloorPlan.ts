@@ -7,12 +7,12 @@ const tablePositions = [
   ...Array.from({ length: 7 }, (_, row) => ({ zone: "left", row: row + 1, x: 610, y: 270 + row * 64, rotated: true })),
   ...Array.from({ length: 24 }, (_, index) => ({ zone: "centre", row: Math.floor(index / 4) + 1, x: centralColumnPositions[index % 4] ?? 707, y: 285 + Math.floor(index / 4) * 70, rotated: true })),
   ...Array.from({ length: 7 }, (_, row) => ({ zone: "right", row: row + 1, x: 1017, y: 270 + row * 64, rotated: true })),
+  { zone: "singing-facing", row: 7, x: 707 + tableHeight - tableWidth / 2, y: 697, rotated: false },
+  { zone: "singing-facing", row: 7, x: 865 + tableHeight - tableWidth / 2, y: 697, rotated: false },
   { zone: "booth-replacement", row: 1, x: 492, y: 954 - tableHeight - 2 * tableWidth - 2, rotated: true },
   { zone: "booth-replacement", row: 2, x: 492, y: 954 - tableHeight - tableWidth - 1, rotated: true },
   { zone: "booth-replacement", row: 3, x: 492, y: 954 - tableHeight, rotated: false },
   { zone: "booth-replacement", row: 3, x: 492 + tableWidth, y: 954 - tableHeight, rotated: false },
-  { zone: "singing-facing", row: 7, x: 707 + tableHeight - tableWidth / 2, y: 697, rotated: false },
-  { zone: "singing-facing", row: 7, x: 865 + tableHeight - tableWidth / 2, y: 697, rotated: false },
 ];
 
 const tables = tablePositions.map((position, index) => ({
@@ -41,7 +41,7 @@ export const youthFloorPlan = {
   marketplace: { x: 595, y: 152, width: 472, height: 582 },
   singingDancing: { x: 595, y: 734, width: 472, height: 6.1 * unitsPerMetre },
   entrance: { x: 974, y: 944, width: 100 },
-  photoBooth: { x: 796, y: 864, width: 70, height: 90 },
+  photoBooth: { x: 492 + tableWidth + tableWidth, y: 864, width: 70, height: 90 },
   registrationTables,
   yogaMats: Array.from({ length: 15 }, (_, index) => ({ x: 155 + (index % 5) * 51, y: 620 + Math.floor(index / 5) * 27, width: 34, height: 20 })),
   waitingPoints: [
@@ -54,7 +54,7 @@ export const youthFloorPlan = {
     path: "M 985 715 H 960 V 740 H 700 Q 680 740 680 715 V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 675 Q 820 685 845 685 H 960 Q 985 685 985 675 V 260",
   },
   courts: [
-    { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, detail: "Court 4 · Pickleball and basketball shooting activities." },
+    { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, changeover: { time: "15:15", activity: "Basketball shooting" }, detail: "Court 4 · Pickleball, changing to basketball shooting after 3:15 PM." },
     { id: "badminton", name: "Badminton", y: 346, detail: "Court 3 · Active badminton court." },
     { id: "yoga", name: "Yoga & interactive games", y: 540, detail: "Court 2 · Yoga and interactive games with 15 mats." },
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · Audience seating facing the top-centre wall-mounted screen. Seating positions are indicative; capacity is not specified." },
