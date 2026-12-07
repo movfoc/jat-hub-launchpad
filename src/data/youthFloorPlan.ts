@@ -59,7 +59,7 @@ export const youthFloorPlan = {
   courts: [
     { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, changeover: { time: "15:15", activity: "Basketball shooting" }, detail: "Court 4 · Pickleball, changing to basketball shooting after 3:15 PM." },
     { id: "badminton", name: "Badminton", y: 346, detail: "Court 3 · Active badminton court." },
-    { id: "yoga", name: "Yoga & interactive games", y: 540, detail: "Court 2 · Yoga and interactive games with 10 mats." },
+    { id: "yoga", name: "Interactive Area", y: 540, detail: "Court 2 · Interactive Area with 10 yoga mats." },
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · Audience seating facing the top-centre wall-mounted screen. Seating positions are indicative; capacity is not specified." },
   ],
   tables,
