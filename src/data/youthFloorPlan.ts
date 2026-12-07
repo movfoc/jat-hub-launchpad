@@ -15,19 +15,68 @@ const tablePositions = [
   { zone: "booth-replacement", row: 3, x: 492 + tableWidth, y: 954 - tableHeight, rotated: false },
 ];
 
+export const tableAllocations = [
+  { tableNumbers: [1], party: "Surrey Sport Park" },
+  { tableNumbers: [2], party: "Game Design Course" },
+  { tableNumbers: [3], party: "Computer Society" },
+  { tableNumbers: [4], party: "Roblox society" },
+  { tableNumbers: [5], party: "BakerEgg" },
+  { tableNumbers: [6], party: "Crochet by Libby" },
+  { tableNumbers: [7], party: "Sport in mind" },
+  { tableNumbers: [8], party: "Oakleaf Enterprise" },
+  { tableNumbers: [9], party: "the Hive" },
+  { tableNumbers: [10], party: "One You Surrey" },
+  { tableNumbers: [11], party: "BeeLieve Foundation" },
+  { tableNumbers: [12], party: "Eikon Charity" },
+  { tableNumbers: [13], party: "Vine Centre" },
+  { tableNumbers: [14], party: "Herballife" },
+  { tableNumbers: [15], party: "Surrey Business School" },
+  { tableNumbers: [16, 17], party: "Chess Society" },
+  { tableNumbers: [18], party: "OUGH IN" },
+  { tableNumbers: [19], party: "First Love Surrey Society" },
+  { tableNumbers: [20], party: "Chellie (Jewelry)" },
+  { tableNumbers: [21], party: "Kim Barden Therapies" },
+  { tableNumbers: [22], party: "Beyond the Map" },
+  { tableNumbers: [23], party: "Merry Sparkle Jewelry" },
+  { tableNumbers: [24], party: "Cotton Puff Charms" },
+  { tableNumbers: [25], party: "Summer’s Cafe" },
+  { tableNumbers: [26], party: "Sacred Sounds" },
+  { tableNumbers: [27], party: "Coco Treasure" },
+  { tableNumbers: [28], party: "Iman Crafted" },
+  { tableNumbers: [29], party: "Pokemon TCG" },
+  { tableNumbers: [30], party: "East to West Charity" },
+  { tableNumbers: [31], party: "Honey Honey Bee" },
+  { tableNumbers: [32], party: "Xander’s Soap" },
+  { tableNumbers: [34], party: "NHS" },
+  { tableNumbers: [35], party: "Jolly Little Finds" },
+  { tableNumbers: [36], party: "MYRN silk" },
+  { tableNumbers: [37], party: "JatPoint" },
+  { tableNumbers: [38], party: "Farrbetterclothing" },
+  { tableNumbers: [39], party: "Just Right 啱啱好" },
+  { tableNumbers: [40], party: "MaliMaly Durian" },
+  { tableNumbers: [41, 42], party: "Soulful Moment" },
+  { tableNumbers: [43], party: "Crafting Smiles" },
+  { tableNumbers: [44], party: "Terance Balloon" },
+  { tableNumbers: [45, 46], party: "Fundraising Table" },
+  { tableNumbers: [47, 48, 49, 50], party: "Tree of Life" },
+  { tableNumbers: [51, 52], party: "Panel / Stag TV" },
+  { tableNumbers: [53, 54], party: "JatHub CIC" },
+] as const;
+const tableAssignments = new Map(tableAllocations.flatMap(({ tableNumbers, party }) => tableNumbers.map(tableNumber => [tableNumber, party] as const)));
+
 const tables = tablePositions.map((position, index) => ({
   ...position, id: index + 1,
   width: position.rotated ? tableHeight : tableWidth,
   height: position.rotated ? tableWidth : tableHeight,
-  assignedTo: null,
+  assignedTo: tableAssignments.get(index + 1) ?? null,
 }));
 const presentationTables = [490, 605].map((x, index) => ({
   id: tables.length + index + 1, x, y: 76, width: tableWidth, height: tableHeight,
-  zone: "presentation", assignedTo: null,
+  zone: "presentation", assignedTo: tableAssignments.get(tables.length + index + 1) ?? null,
 }));
 const registrationTables = [866, 866 + tableWidth].map((x, index) => ({
   id: tables.length + presentationTables.length + index + 1, x, y: 954 - tableHeight,
-  width: tableWidth, height: tableHeight, zone: "registration", assignedTo: "JatHub CIC",
+  width: tableWidth, height: tableHeight, zone: "registration", assignedTo: tableAssignments.get(tables.length + presentationTables.length + index + 1) ?? null,
 }));
 const flowStart = { x: 866 + tableWidth * 1.5, y: 865 };
 const flowLeftAisle = { x: 680, y: 840 };
@@ -63,5 +112,6 @@ export const youthFloorPlan = {
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · Audience seating facing the top-centre wall-mounted screen. Seating positions are indicative; capacity is not specified." },
   ],
   tables,
+  tableAllocations,
   allTables: [...tables, ...presentationTables, ...registrationTables],
 };

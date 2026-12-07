@@ -14,7 +14,7 @@ export default function YouthGuildfordFloorPlan() {
   const facility = selected === "photo-booth" ? { name: "Photo booth", detail: "Photo booth against the bottom wall at the bottom-left of the Free Play Area, immediately beside L-shaped tables 47–50." } : selected === "registration" ? { name: "JatHub CIC · Registration", detail: "Two numbered JatHub CIC registration tables against the bottom wall to the left of the main entrance." } : selected === "waiting-points" ? { name: "Player waiting points", detail: "Waiting points outside the bottom-right of courts 02, 03 and 04. Volunteers help players register here." } : undefined;
   const tableCategory = table?.zone === "registration" ? "JatHub CIC · Registration" : table?.zone === "presentation" ? "Presentation" : "Marketplace";
   const title = table ? `${tableCategory} · Table ${String(table.id).padStart(2, "0")}` : facility?.name ?? court?.name ?? (selected === "marketplace" ? "Marketplace" : selected === "singing-dancing" ? "Free Play Area" : "Guildford station floor plan");
-  const detail = table ? `4 × 6 ft table · ${table.assignedTo ?? "Unassigned. Exhibitor allocations will be added later."}` : facility?.detail ?? court?.detail ?? (selected === "marketplace" ? "50 tables, each 4 × 6 ft: the original 44 tables, tables 47–50 in an L shape beside audience seating, and tables 45–46 below tables 34–35 and 36–37 facing the Free Play Area. The S-shaped aisle flows from bottom to top around the central columns. Exhibitor allocations remain unassigned." : selected === "singing-dancing" ? "Free play activities on the bottom-right, with the photo booth at the bottom-left against the wall, beside L-shaped tables 47–50." : "Courts on the left from top to bottom: pickleball & basketball shooting, badminton, interactive area, and audience seating. 50 marketplace tables, two presentation tables and two JatHub CIC registration tables, all numbered. Four tables form an L shape in the former photo booth space; two additional tables face the Free Play Area. The photo booth is at the bottom-left of the Free Play Area beside L-shaped tables 47–50. Court 04 changes to basketball shooting after 3:15 PM. The screen is mounted on the top-centre wall.");
+  const detail = table ? `4 × 6 ft table · ${table.assignedTo ?? "Unassigned."}` : facility?.detail ?? court?.detail ?? (selected === "marketplace" ? "50 tables, each 4 × 6 ft: the original 44 tables, tables 47–50 in an L shape beside audience seating, and tables 45–46 below tables 34–35 and 36–37 facing the Free Play Area. The S-shaped aisle flows from bottom to top around the central columns. Table allocations are listed below; table 33 is currently unassigned." : selected === "singing-dancing" ? "Free play activities on the bottom-right, with the photo booth at the bottom-left against the wall, beside L-shaped tables 47–50." : "Courts on the left from top to bottom: pickleball & basketball shooting, badminton, interactive area, and audience seating. 50 marketplace tables, two presentation tables and two JatHub CIC registration tables, all numbered. Four tables form an L shape in the former photo booth space; two additional tables face the Free Play Area. The photo booth is at the bottom-left of the Free Play Area beside L-shaped tables 47–50. Court 04 changes to basketball shooting after 3:15 PM. The screen is mounted on the top-centre wall.");
 
   useEffect(() => {
     const previous = document.title;
@@ -88,7 +88,7 @@ export default function YouthGuildfordFloorPlan() {
           <text x={plan.singingDancing.x + plan.singingDancing.width / 2} y={plan.singingDancing.y + plan.singingDancing.height / 2 + 22} textAnchor="middle" className="floor-small">Next to the main entrance</text>
           <path d="M 1024 928 V 762" className="floor-aisle" markerEnd="url(#floor-arrow)" />
           <rect {...plan.marketplace} rx="6" className={`floor-market ${selected === "marketplace" ? "floor-selected" : ""}`} />
-          <text x="831" y="181" textAnchor="middle" className="floor-title">MARKETPLACE · 4 × 6 ft EACH · UNASSIGNED</text>
+          <text x="831" y="181" textAnchor="middle" className="floor-title">MARKETPLACE · 4 × 6 ft EACH · ALLOCATIONS BELOW</text>
           <path data-marketplace-flow="true" d={plan.marketplaceFlow.path} className="floor-aisle" markerEnd="url(#floor-arrow)" />
           {plan.allTables.map(table => <g key={table.id} role="button" tabIndex={0} aria-label={`Table ${table.id}, 4 by 6 feet, ${table.zone === "presentation" ? "presentation" : table.assignedTo ?? "unassigned"}`} onClick={() => setSelected(`table-${table.id}`)} onKeyDown={event => {if(event.key === "Enter" || event.key === " "){event.preventDefault();setSelected(`table-${table.id}`);}}} className="floor-table-control">
             <rect data-table="true" data-table-id={table.id} data-presentation-table={table.zone === "presentation" ? "true" : undefined} data-registration={table.zone === "registration" ? "true" : undefined} data-zone={table.zone} x={table.x} y={table.y} width={table.width} height={table.height} className={`floor-table ${selectedTable === table.id || (selected === "registration" && table.zone === "registration") ? "floor-selected" : ""}`} />
@@ -105,8 +105,20 @@ export default function YouthGuildfordFloorPlan() {
           <text x="1024" y="990" textAnchor="middle" className="floor-title">MAIN ENTRANCE</text>
         </svg>
       </div>
-      <aside className="mt-5 border-l-4 border-primary bg-secondary p-5" aria-live="polite">
-        <h2 className="text-lg font-bold">{title}</h2><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+      <aside className="mt-5 border-l-4 border-primary bg-secondary p-5">
+        <div aria-live="polite">
+          <h2 className="text-lg font-bold">{title}</h2><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+        </div>
+        <div className="mt-5 border-t border-border pt-4">
+          <h3 className="font-bold">Table allocations</h3>
+          <p className="mt-1 text-sm text-muted-foreground">53 assigned tables · Table 33 is currently unassigned.</p>
+          <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {plan.tableAllocations.map(({ tableNumbers, party }) => <li key={party} className="flex gap-2">
+              <span className="shrink-0 font-semibold">{tableNumbers.length === 1 ? "Table" : "Tables"} {tableNumbers.join(", ")}:</span>
+              <span>{party}</span>
+            </li>)}
+          </ul>
+        </div>
       </aside>
       <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">Proposed event layout, not a surveyed venue drawing. Courts use standard doubles dimensions (13.4 × 6.1 m); all tables use 4 × 6 ft footprints at the same scale. Hall boundaries, gaps, chair positions and facilities are indicative, not measured. Aisle widths, seating capacity, accessibility and emergency exits require venue approval before the plan is finalised.</p>
     </main>

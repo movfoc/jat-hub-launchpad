@@ -165,7 +165,22 @@ test("courts and tables use the same physical scale", () => {
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.width / youthFloorPlan.courtDimensions.width - (6 * 0.3048) / 13.4) < 0.000001);
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.height / youthFloorPlan.courtDimensions.height - (4 * 0.3048) / 6.1) < 0.000001);
 });
-test("marketplace tables remain unassigned", () => assert.ok(youthFloorPlan.tables.every(table => table.assignedTo === null)));
+test("uploaded allocations cover every table except 33", () => {
+  assert.equal(youthFloorPlan.tableAllocations.length, 45);
+  assert.deepEqual(youthFloorPlan.allTables.filter(table => table.assignedTo === null).map(table => table.id), [33]);
+  const assignments = new Map(youthFloorPlan.allTables.map(table => [table.id, table.assignedTo]));
+  assert.equal(assignments.get(1), "Surrey Sport Park");
+  assert.equal(assignments.get(16), "Chess Society");
+  assert.equal(assignments.get(17), "Chess Society");
+  assert.equal(assignments.get(39), "Just Right 啱啱好");
+  assert.equal(assignments.get(45), "Fundraising Table");
+  assert.equal(assignments.get(46), "Fundraising Table");
+  [47, 48, 49, 50].forEach(id => assert.equal(assignments.get(id), "Tree of Life"));
+  assert.equal(assignments.get(51), "Panel / Stag TV");
+  assert.equal(assignments.get(52), "Panel / Stag TV");
+  assert.equal(assignments.get(53), "JatHub CIC");
+  assert.equal(assignments.get(54), "JatHub CIC");
+});
 test("audience seating has no specified capacity", () => assert.equal(youthFloorPlan.audienceCapacity, null));
 test("four courts follow the requested bottom-to-top activities", () => {
   assert.deepEqual([...youthFloorPlan.courts].reverse().map(court => court.id), ["audience", "yoga", "badminton", "pickleball-basketball"]);
