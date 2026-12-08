@@ -164,7 +164,7 @@ const zones = [
   },
 ];
 
-type Partner = { name: string; note?: string; logo: string; dark?: boolean; large?: boolean; aid?: boolean; fill?: boolean; big?: boolean; maximize?: boolean; hero?: boolean };
+type Partner = { name: string; note?: string; logo: string; dark?: boolean; large?: boolean; aid?: boolean; fill?: boolean; big?: boolean; maximize?: boolean; hero?: boolean; xl?: boolean };
 
 const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; items: Partner[] }[] = [
   {
@@ -258,7 +258,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Just Right", logo: justRight.url, large: true, fill: true },
       { name: "Malimaly", logo: malimaly.url, large: true, fill: true },
       { name: "Iman Crafted", note: "Handmade Crochet Creations", logo: imanCrafted.url, large: true, fill: true },
-      { name: "Merry Sparkle Jewelry", logo: merrySparkleJewelry.url, large: true, fill: true },
+      { name: "Merry Sparkle Jewelry", logo: merrySparkleJewelry.url, xl: true, fill: true },
     ],
   },
 ];
@@ -270,7 +270,7 @@ const LogoCard = ({ p }: { p: Partner }) => (
         {"\n"}
       </p>
     )}
-    <div className={`relative flex items-center justify-center rounded-xl px-3 ${p.large ? "h-28" : "h-20"} ${p.dark ? "bg-youth-navy" : "bg-card"} ${p.hero && p.maximize ? "overflow-hidden" : ""}`}>
+    <div className={`relative flex items-center justify-center rounded-xl px-3 ${p.xl ? "h-44" : p.large ? "h-28" : "h-20"} ${p.dark ? "bg-youth-navy" : "bg-card"} ${p.hero && p.maximize ? "overflow-hidden" : ""}`}>
       {p.hero ? (
         <img
           src={p.logo}
