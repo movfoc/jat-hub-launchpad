@@ -165,11 +165,15 @@ test("courts and tables use the same physical scale", () => {
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.width / youthFloorPlan.courtDimensions.width - (6 * 0.3048) / 13.4) < 0.000001);
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.height / youthFloorPlan.courtDimensions.height - (4 * 0.3048) / 6.1) < 0.000001);
 });
-test("uploaded allocations cover every table except 33", () => {
+test("uploaded allocations cover every table", () => {
   assert.equal(youthFloorPlan.tableAllocations.length, 45);
-  assert.deepEqual(youthFloorPlan.allTables.filter(table => table.assignedTo === null).map(table => table.id), [33]);
+  assert.deepEqual(youthFloorPlan.allTables.filter(table => table.assignedTo === null).map(table => table.id), []);
   const assignments = new Map(youthFloorPlan.allTables.map(table => [table.id, table.assignedTo]));
   assert.equal(assignments.get(1), "Surrey Sport Park");
+  assert.equal(assignments.get(33), "Crafting Smiles");
+  assert.equal(assignments.get(41), "Soulful Moment");
+  assert.equal(assignments.get(42), "Soulful Moment");
+  assert.equal(assignments.get(43), "Soulful Moment");
   assert.equal(assignments.get(16), "Chess Society");
   assert.equal(assignments.get(17), "Chess Society");
   assert.equal(assignments.get(39), "Just Right 啱啱好");
