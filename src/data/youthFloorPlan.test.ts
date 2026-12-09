@@ -197,8 +197,8 @@ test("court 04 is pickleball and basketball shooting while court 03 is badminton
   assert.equal(court03?.id, "badminton");
   assert.equal(court03?.name, "Badminton");
 });
-test("court 04 changes to basketball shooting after 3:15 PM", () => {
-  assert.deepEqual(youthFloorPlan.courts.find(court => court.id === "pickleball-basketball")?.changeover, {time: "15:15", activity: "Basketball shooting"});
+test("court 04 changes to basketball shooting after 3:00 PM", () => {
+  assert.deepEqual(youthFloorPlan.courts.find(court => court.id === "pickleball-basketball")?.changeover, {time: "15:00", activity: "Basketball shooting"});
 });
 test("screen is mounted at the top centre of the hall", () => {
   assert.equal(youthFloorPlan.screen.x + youthFloorPlan.screen.width / 2, 570);

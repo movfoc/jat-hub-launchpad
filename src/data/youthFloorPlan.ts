@@ -107,7 +107,7 @@ export const youthFloorPlan = {
     path: `M ${flowStart.x} ${flowStart.y} H 705 Q ${flowLeftAisle.x} ${flowStart.y} ${flowLeftAisle.x} ${flowLeftAisle.y} V 270 Q 680 245 705 245 H 795 Q 820 245 820 270 V 735 Q 820 ${flowLowerTurn.y} ${flowLowerTurn.x} ${flowLowerTurn.y} H 960 Q 985 760 985 735 V 260`,
   },
   courts: [
-    { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, changeover: { time: "15:15", activity: "Basketball shooting" }, detail: "Court 4 · Pickleball, changing to basketball shooting after 3:15 PM." },
+    { id: "pickleball-basketball", name: "Pickleball & basketball shooting", y: 152, changeover: { time: "15:00", activity: "Basketball shooting" }, detail: "Court 4 · Pickleball, changing to basketball shooting after 3:00 PM." },
     { id: "badminton", name: "Badminton", y: 346, detail: "Court 3 · Active badminton court." },
     { id: "yoga", name: "Interactive Area", y: 540, detail: "Court 2 · Interactive Area with 10 yoga mats." },
     { id: "audience", name: "Audience seating", y: 734, detail: "Court 1 · Audience seating facing the top-centre wall-mounted screen. Seating positions are indicative; capacity is not specified." },
