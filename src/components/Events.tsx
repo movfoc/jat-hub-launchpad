@@ -24,7 +24,7 @@ export const Events = () => {
     },
     {
       date: "JAN 29-31, 2027",
-      title: "Surrey Global Game Jam 2027",
+      title: "Surrey Global Game Jam @ Guildford",
       description: "10:00 AM - 12:30 PM at IFH, University of Surrey. Free admission.",
       isPast: false,
       registrationUrl: "https://jatpoint.com/event/hynisci5q4nf",
