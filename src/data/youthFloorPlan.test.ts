@@ -166,11 +166,11 @@ test("courts and tables use the same physical scale", () => {
   assert.ok(Math.abs(youthFloorPlan.tableDimensions.height / youthFloorPlan.courtDimensions.height - (4 * 0.3048) / 6.1) < 0.000001);
 });
 test("uploaded allocations cover every table", () => {
-  assert.equal(youthFloorPlan.tableAllocations.length, 46);
+  assert.equal(youthFloorPlan.tableAllocations.length, 47);
   assert.deepEqual(youthFloorPlan.allTables.filter(table => table.assignedTo === null).map(table => table.id), []);
   const assignments = new Map(youthFloorPlan.allTables.map(table => [table.id, table.assignedTo]));
   assert.equal(assignments.get(1), "Surrey Sport Park");
-  assert.equal(assignments.get(33), "First Love Surrey Society");
+  assert.equal(assignments.get(33), "Yusumi Bake");
   assert.equal(assignments.get(41), "Soulful Moment");
   assert.equal(assignments.get(42), "Soulful Moment");
   assert.equal(assignments.get(43), "Crafting Smiles");
@@ -178,7 +178,7 @@ test("uploaded allocations cover every table", () => {
   assert.equal(assignments.get(17), "Chess Society");
   assert.equal(assignments.get(40), "Just Right 啱啱好");
   assert.equal(assignments.get(45), "Fundraising Table");
-  assert.equal(assignments.get(46), "Fundraising Table");
+  assert.equal(assignments.get(46), "JatPoint");
   [47, 48, 49, 50].forEach(id => assert.equal(assignments.get(id), "Tree of Life"));
   assert.equal(assignments.get(51), "Panel / Stag TV");
   assert.equal(assignments.get(52), "Panel / Stag TV");
@@ -224,4 +224,29 @@ test("singing, dancing and playing area is on the right aligned with court 01", 
 test("main entrance is at the bottom-right beside the singing, dancing and playing area", () => {
   assert.equal(youthFloorPlan.entrance.x, 974);
   assert.equal(youthFloorPlan.entrance.y, 944);
+});
+
+test("latest uploaded allocation assigns table 20 to Cotton Puff Charms", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 20)?.assignedTo, "Cotton Puff Charms");
+});
+test("latest uploaded allocation assigns table 21 to Chellie (Jewelry)", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 21)?.assignedTo, "Chellie (Jewelry)");
+});
+test("latest uploaded allocation assigns table 23 to Iman Crafted", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 23)?.assignedTo, "Iman Crafted");
+});
+test("latest uploaded allocation assigns table 24 to Merry Sparkle Jewelry", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 24)?.assignedTo, "Merry Sparkle Jewelry");
+});
+test("latest uploaded allocation assigns table 28 to Sacred Sounds", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 28)?.assignedTo, "Sacred Sounds");
+});
+test("latest uploaded allocation assigns table 33 to Yusumi Bake", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 33)?.assignedTo, "Yusumi Bake");
+});
+test("latest uploaded allocation assigns table 37 to First Love Surrey Society", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 37)?.assignedTo, "First Love Surrey Society");
+});
+test("latest uploaded allocation assigns table 46 to JatPoint", () => {
+  assert.equal(youthFloorPlan.allTables.find(table => table.id === 46)?.assignedTo, "JatPoint");
 });
