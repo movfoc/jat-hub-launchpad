@@ -276,7 +276,7 @@ const LogoCard = ({ p }: { p: Partner }) => (
         {"\n"}
       </p>
     )}
-    <div className={`relative flex items-center justify-center rounded-xl px-3 ${p.xl ? "h-44" : p.large ? "h-28" : "h-20"} ${p.dark ? "bg-youth-navy" : "bg-card"} ${p.hero && p.maximize ? "overflow-hidden" : ""}`}>
+    <div className={`relative flex items-center justify-center rounded-xl px-3 ${p.xl || p.large ? "h-28" : "h-20"} ${p.dark ? "bg-youth-navy" : "bg-card"} ${p.xl || (p.hero && p.maximize) ? "overflow-hidden" : ""}`}>
       {p.hero ? (
         <img
           src={p.logo}
@@ -289,7 +289,7 @@ const LogoCard = ({ p }: { p: Partner }) => (
           src={p.logo}
           alt={`${p.name} logo`}
           loading="lazy"
-          className={`${p.maximize ? "h-full w-full" : "w-auto"} max-w-full object-contain transition-transform duration-300 group-hover:scale-105 ${p.fill ? "max-h-full" : p.large ? "max-h-20" : p.big ? "max-h-16" : "max-h-14"}`}
+          className={`${p.xl ? "absolute h-44 w-auto max-h-none" : p.maximize ? "h-full w-full" : "w-auto"} max-w-full object-contain transition-transform duration-300 group-hover:scale-105 ${p.xl ? "" : p.fill ? "max-h-full" : p.large ? "max-h-20" : p.big ? "max-h-16" : "max-h-14"}`}
         />
       )}
     </div>
