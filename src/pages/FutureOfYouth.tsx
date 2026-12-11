@@ -60,6 +60,8 @@ import merrySparkleJewelry from "@/assets/fou/merry-sparkle-jewelry.jpeg.asset.j
 import yusumiBake from "@/assets/fou/yusumi-bake.png.asset.json";
 import cocosTreasure from "@/assets/fou/cocos-treasure.png.asset.json";
 import kfmhLogo from "@/assets/fou/kfmh-logo.webp.asset.json";
+import summersCafe from "@/assets/fou/summers-cafe.png.asset.json";
+import decathlon from "@/assets/fou/decathlon.jpg.asset.json";
 import mindworksSurrey from "@/assets/fou/mindworks-surrey.png.asset.json";
 import readingCouncil from "@/assets/fou/reading-council.png.asset.json";
 import vineCentre from "@/assets/fou/vine-centre.avif.asset.json";
@@ -206,6 +208,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Artac Academy", note: "CodeLife.AI", logo: artacLogo.url },
       { name: "Porky Kong", logo: porkyKong.url, fill: true },
       { name: "Code Life AI", logo: codeLifeAi.url, large: true, fill: true },
+      { name: "Decathlon", logo: decathlon.url, large: true, fill: true },
     ],
   },
   {
@@ -267,6 +270,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Yusumi Bake", logo: yusumiBake.url, large: true, fill: true },
       { name: "Coco's Treasure", logo: cocosTreasure.url, large: true, fill: true },
       { name: "KFMH", note: "Community Interest Company", logo: kfmhLogo.url, large: true, fill: true },
+      { name: "Summer's Cafe", logo: summersCafe.url, large: true, fill: true },
     ],
   },
 ];
