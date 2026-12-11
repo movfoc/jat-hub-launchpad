@@ -59,6 +59,7 @@ import imanCrafted from "@/assets/fou/iman-crafted.jpeg.asset.json";
 import merrySparkleJewelry from "@/assets/fou/merry-sparkle-jewelry.jpeg.asset.json";
 import yusumiBake from "@/assets/fou/yusumi-bake.png.asset.json";
 import cocosTreasure from "@/assets/fou/cocos-treasure.png.asset.json";
+import kfmhLogo from "@/assets/fou/kfmh-logo.webp.asset.json";
 import mindworksSurrey from "@/assets/fou/mindworks-surrey.png.asset.json";
 import readingCouncil from "@/assets/fou/reading-council.png.asset.json";
 import vineCentre from "@/assets/fou/vine-centre.avif.asset.json";
@@ -265,6 +266,7 @@ const partnerGroups: { id: string; icon: typeof GraduationCap; title: string; it
       { name: "Merry Sparkle Jewelry", logo: merrySparkleJewelry.url, xl: true, fill: true },
       { name: "Yusumi Bake", logo: yusumiBake.url, large: true, fill: true },
       { name: "Coco's Treasure", logo: cocosTreasure.url, large: true, fill: true },
+      { name: "KFMH", note: "Community Interest Company", logo: kfmhLogo.url, large: true, fill: true },
     ],
   },
 ];
