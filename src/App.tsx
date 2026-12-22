@@ -39,6 +39,8 @@ import YouthGuildfordFloorPlan from "./pages/YouthGuildfordFloorPlan";
 import AIGameCreators from "./pages/AIGameCreators";
 import WSTC from "./pages/WSTC";
 import IWCup from "./pages/IWCup";
+import IWCupLayout from "./components/IWCupLayout";
+import IWCupInformation from "./pages/IWCupInformation";
 
 
 const queryClient = new QueryClient();
@@ -85,7 +87,17 @@ const App = () => (
           <Route path="/future-of-us" element={<Navigate to="/future-of-youth" replace />} />
           <Route path="/ai-game-creators" element={<AIGameCreators />} />
           <Route path="/wstc" element={<WSTC />} />
-          <Route path="/iwcup" element={<IWCup />} />
+          <Route path="/iwcup" element={<IWCupLayout />}>
+            <Route index element={<IWCup />} />
+            <Route path="about" element={<IWCupInformation page="about" />} />
+            <Route path="competition" element={<IWCupInformation page="competition" />} />
+            <Route path="venue" element={<IWCupInformation page="venue" />} />
+            <Route path="awards" element={<IWCupInformation page="awards" />} />
+            <Route path="safeguarding" element={<IWCupInformation page="safeguarding" />} />
+            <Route path="sponsor" element={<IWCupInformation page="sponsor" />} />
+            <Route path="partnership" element={<Navigate to="/iwcup/sponsor" replace />} />
+            <Route path="privacy" element={<IWCupInformation page="privacy" />} />
+          </Route>
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

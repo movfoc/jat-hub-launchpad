@@ -47,3 +47,59 @@
   .iwc-page section { scroll-margin-top: 165px; }
 }
 @media (prefers-reduced-motion: no-preference) { html:has(.iwc-page) { scroll-behavior: smooth; } }
+
+.iwc-information { padding-bottom: 64px; overflow-wrap: anywhere; }
+.iwc-information h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 700; line-height: 1.15; margin: 16px 0 24px; max-width: 900px; }
+.iwc-information h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.25; margin: 16px 0 24px; }
+.iwc-information h3 { font-size: 20px; font-weight: 700; margin: 12px 0; }
+.iwc-information p { color: hsl(var(--foreground) / .75); line-height: 1.8; margin: 12px 0; }
+.iwc-information strong, .iwc-information b { color: hsl(var(--foreground)); }
+.iwc-information section { padding: 48px 0; border-top: 1px solid var(--iwc-line); }
+.iwc-information .page-head { padding: 12px 0 36px; }
+.iwc-information .kicker { color: hsl(var(--iwc-accent)); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.iwc-information .subnav, .iwc-information .doc-toc { display: flex; flex-wrap: wrap; gap: 16px; padding: 24px 0; border-block: 1px solid var(--iwc-line); }
+.iwc-information a { color: hsl(var(--iwc-accent)); }
+.iwc-information a:hover { text-decoration: underline; }
+.iwc-information ul, .iwc-information ol { padding-left: 24px; line-height: 1.8; color: hsl(var(--foreground) / .8); }
+.iwc-information ul { list-style: disc; }
+.iwc-information ol { list-style: decimal; }
+.iwc-information li { margin: 10px 0; }
+.iwc-information .two-col, .iwc-information .safe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.iwc-information .glance, .iwc-information .cats { display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0; }
+.iwc-information .glance-item, .iwc-information .cat { flex: 1 1 130px; padding: 20px; background: var(--iwc-surface); border: 1px solid var(--iwc-line); border-radius: 6px; }
+.iwc-information .glance-n, .iwc-information .prize { font-size: 40px; font-weight: 700; color: hsl(var(--iwc-accent)); white-space: nowrap; }
+.iwc-information .glance-l { font-size: 13px; margin-top: 8px; }
+.iwc-information .glance-bar { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; padding: 16px 0; }
+.iwc-information .panel, .iwc-information .award, .iwc-information .tier-card, .iwc-information .safe { padding: 28px; border: 1px solid var(--iwc-line); background: var(--iwc-surface); border-radius: 6px; }
+.iwc-information .awards, .iwc-information .tiers, .iwc-information .rounds-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; }
+.iwc-information .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iwc-information .stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 0; }
+.iwc-information .stage, .iwc-information .round { border: 1px solid var(--iwc-line); border-radius: 6px; padding: 24px; background: var(--iwc-surface); }
+.iwc-information .stage-n, .iwc-information .cat-n, .iwc-information .tier-k, .iwc-information .stage-when { color: hsl(var(--iwc-accent)); font-size: 13px; }
+.iwc-information img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.iwc-information .wide-photo, .iwc-information .stage-photo { width: 100%; height: 300px; object-fit: cover; margin-bottom: 24px; }
+.iwc-information figure { margin: 24px 0; }
+.iwc-information figcaption, .iwc-information .note, .iwc-information .round-date, .iwc-information .doc-meta, .iwc-information .doc-translation-note { font-size: 13px; color: hsl(var(--muted-foreground)); margin-top: 12px; }
+.iwc-information .doc-body { max-width: 900px; margin-inline: auto; }
+.iwc-information .doc-body h2 { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--iwc-line); scroll-margin-top: 110px; }
+.iwc-information .doc-toc ol { columns: 2; }
+.iwc-information .doc-toc li { break-inside: avoid; }
+.iwc-information table { display: block; overflow-x: auto; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.iwc-information td, .iwc-information th { padding: 14px; border: 1px solid var(--iwc-line); text-align: left; }
+.iwc-information .rubric-row { display: grid; grid-template-columns: minmax(180px, 1fr) 70px 2fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--iwc-line); }
+.iwc-information .rubric-head { font-weight: 700; }
+.iwc-information .medals { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.iwc-information .medal { padding: 8px 16px; border: 1px solid var(--iwc-line); border-radius: 24px; }
+.iwc-information .medals li { list-style: none; padding: 8px 12px; border: 1px solid var(--iwc-line); border-radius: 24px; }
+.iwc-information .venue-card { display: block; padding: 28px; border: 1px solid hsl(var(--iwc-accent) / .3); border-radius: 6px; margin-top: 24px; }
+.iwc-information .tl li { padding-block: 12px; border-bottom: 1px solid var(--iwc-line); }
+.iwc-information .tl-date { color: hsl(var(--iwc-accent)); display: inline-block; min-width: 180px; }
+.iwc-information .tbc { color: hsl(var(--iwc-accent)); font-size: 13px; }
+.iwc-information .page-cta { margin-top: 24px; }
+.iwc-information .btn { display: inline-block; padding: 10px 20px; border: 1px solid var(--iwc-line); border-radius: 6px; margin-right: 12px; }
+@media (max-width: 768px) {
+  .iwc-information .two-col, .iwc-information .safe-grid, .iwc-information .awards, .iwc-information .tiers, .iwc-information .stages, .iwc-information .rounds-list { grid-template-columns: minmax(0, 1fr); }
+  .iwc-information .rubric-row { grid-template-columns: 1fr 60px; }
+  .iwc-information .rubric-row > :last-child { grid-column: 1 / -1; }
+  .iwc-information .doc-toc ol { columns: 1; }
+}

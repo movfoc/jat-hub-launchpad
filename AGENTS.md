@@ -11,4 +11,4 @@
 - Keep the draft Guildford floor plan in a dedicated festival subpage with an SVG drawing driven by client data; use one shared units-per-metre scale for courts and tables so physical proportions remain consistent while preserving exact counts and later exhibitor allocations.
 - Give every floor-plan table a unique number in one shared table collection, preserving existing numbers unless explicitly renumbered; this keeps marketplace, presentation and registration selection consistent.
 - Define floor-plan aisle waypoints in client data and generate the SVG path from them so routing can be checked against table footprints.
-- Keep the Invention World Cup page styles scoped and its schedule in client data; link registration, translated editions and policies to the official competition site so JatHub does not duplicate account or policy services.
+- Keep Invention World Cup styles scoped and its schedule and informational content in client data; use a shared Outlet layout for /iwcup pages, preserve organiser policy scope, and leave translated editions and enquiry processing with the official site rather than duplicating those services.
