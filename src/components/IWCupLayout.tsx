@@ -11,6 +11,9 @@ const navigation = [['About','about'],['Competition','competition'],['Venue','ve
 export default function IWCupLayout() {
   const [menu, setMenu] = useState(false);
   const location = useLocation();
+  const sharePage = location.pathname.replace(/^\/iwcup\/?/, '').split('/')[0];
+  const shareSlug = ['about', 'competition', 'venue', 'awards', 'safeguarding', 'sponsor', 'privacy'].includes(sharePage) ? sharePage : '';
+  const shareUrl = `https://jathub.com/iwcup${shareSlug ? `-${shareSlug}` : ''}-share.html`;
   useEffect(() => {
     setMenu(false);
     const frame = requestAnimationFrame(() => {
@@ -31,6 +34,7 @@ export default function IWCupLayout() {
       </div>
     </header>
     <Outlet />
+    <div className="wrap py-6"><a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`Invention World Cup 2027 — Cambridge\n${shareUrl}`)}`} target="_blank" rel="noopener noreferrer">Share via WhatsApp</a></div>
     <footer><div className="wrap"><div className="mb-10 flex flex-wrap items-start justify-between gap-6"><Link to="/iwcup" className="logo logo-link" aria-label="Invention World Cup — home"><img className="logo-emblem" src={emblem.url} alt="" /><img className="logo-wordmark" src={wordmark.url} alt="" /></Link><div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted-foreground">{['LinkedIn','Instagram','WeChat','YouTube','TikTok','Xiaohongshu (RED)'].map(s => <span key={s}>{s} <span className="block text-[10px]">Coming soon</span></span>)}</div></div><div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 lg:grid-cols-5">{[
       ['Newsletters',['Contact',`/iwcup/sponsor`]],
       ['Competition',['About','/iwcup/about'],['Format',`/iwcup/competition#format`],['Timeline','/iwcup/competition#timeline'],['Venue','/iwcup/venue'],['Judging',`/iwcup/competition#judging`],['Awards','/iwcup/awards']],

@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add and verify official-logo social previews and WhatsApp sharing links for IWCup and all seven information pages.
 - [x] Match the official IWCup design across its homepage, header and information pages; verify desktop and mobile navigation.
 - [x] Add and verify all seven /iwcup information pages, internal navigation and removal of registration/login controls.
 - [x] Create /iwcup with the supplied dark-theme sections, official links and assets, and verify its carousel, timeline and mobile navigation.
