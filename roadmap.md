@@ -1,4 +1,5 @@
 # Tasks
+- [x] Create /iwcup with the supplied dark-theme sections, official links and assets, and verify its carousel, timeline and mobile navigation.
 - [x] Update and verify 10 yoga mats, centred activity label, aisle above table 54 through tables 13/34 and below 46, and waiting-area colours.
 - [x] Add and verify Court 04’s 3:15 PM changeover, renumber the six added tables and move the booth beside the L-shaped tables.
 - [x] Update and verify the seven requested Guildford seating, booth, registration and numbered-table changes against the supplied sketch.

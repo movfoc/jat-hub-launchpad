@@ -38,6 +38,7 @@ import FutureOfYouthPrivacy from "./pages/FutureOfYouthPrivacy";
 import YouthGuildfordFloorPlan from "./pages/YouthGuildfordFloorPlan";
 import AIGameCreators from "./pages/AIGameCreators";
 import WSTC from "./pages/WSTC";
+import IWCup from "./pages/IWCup";
 
 
 const queryClient = new QueryClient();
@@ -84,6 +85,7 @@ const App = () => (
           <Route path="/future-of-us" element={<Navigate to="/future-of-youth" replace />} />
           <Route path="/ai-game-creators" element={<AIGameCreators />} />
           <Route path="/wstc" element={<WSTC />} />
+          <Route path="/iwcup" element={<IWCup />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
